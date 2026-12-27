@@ -57,7 +57,7 @@ const files = {};
 files['header'] = svg(W, 132, 'Oleh. Mac menu bar apps and a pop-up card designer.', '', `${line(`M0 .5H${W}`)}
   <text x="-4" y="88" font-size="84" font-weight="700" letter-spacing="-4.500">Oleh</text><text x="206" y="62" font-size="19">Mac menu bar apps and</text><text x="206" y="87" font-size="19">a pop-up card designer.</text>
   ${jack(X + 8, 48)}${cable(X + 8, 48, X, 132, 9, 4.2)}${plug(X + 8, 48)}
-  <g class="a">${Array.from({ length: 21 }, (_, i) => `<path d="M${661 + i * 8.500} ${i % 5 ? 44 : 36}V60" stroke-width="1"/>`).join('')}<path d="M661 32V64" class="o scan" stroke-width="3"/></g><text x="661" y="86" class="m">MADE IN SWITZERLAND</text>`
+  <g class="a">${Array.from({ length: 21 }, (_, i) => `<path d="M${661 + i * 8.500} ${i % 5 ? 44 : 36}V60" stroke-width="1"/>`).join('')}<path d="M661 32V64" class="o scan" stroke-width="3"/></g>`
 ).replace(CALM, `.scan{animation:sc 7s ease-in-out infinite alternate}@keyframes sc{to{transform:translateX(170px)}}${CALM}`);
 APPS.forEach((p, i) => {
   const H = 150, last = i === APPS.length - 1, no = String(i + 1).padStart(2, '0');
