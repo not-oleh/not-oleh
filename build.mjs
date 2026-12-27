@@ -20,7 +20,7 @@ const APPS = [
       <g class="s2"><rect x="105.500" y="41.500" width="67" height="31" class="o"/><path d="M139 11V40M139 74V93M95 57H105M173 57H183" class="o" stroke-width="1"/><rect x="105" y="24" width="50" height="14" class="of"/><text x="109" y="34.500" class="t">120×40</text></g>
       <path d="M0 0L0 15L4 11.500L7 18L10 16.500L7 10.500L12 10Z" class="cur" fill="#111" stroke="#F4F1EA" stroke-width="1"/>`,
     css: `.s1{animation:a 5s steps(1) infinite}.s2{opacity:0;animation:b 5s steps(1) infinite}.cur{transform:translate(70px,58px);animation:c 5s ease-in-out infinite}@keyframes a{0%{opacity:1}48%,100%{opacity:0}}@keyframes b{0%{opacity:0}48%{opacity:1}97%{opacity:0}}@keyframes c{0%,36%,100%{transform:translate(70px,58px)}50%,88%{transform:translate(148px,60px)}}` },
-  { file: 'gusset', url: 'https://not-oleh.github.io/gusset/', name: 'Gusset', meta: 'Web · Free', lines: ['Design a pop-up card, fold it on screen, then print', 'the pattern and cut it out.'],
+  { file: 'gusset', name: 'Gusset', meta: 'Web', lines: ['Design a pop-up card, fold it on screen, then print', 'the pattern and cut it out.'],
     // An open card seen from the front corner, folding between two poses.
     art: (() => {
       // Spine from A to B; each cover turns about it. u: along the spine, r: out from it, a: angle from the floor.
