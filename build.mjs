@@ -42,7 +42,6 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // preserveAspectRatio: Safari rounds image heights and would otherwise shrink each row by a different amount.
 const svg = (w, h, title, css, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" width="${w}" height="${h}" role="img" aria-label="${esc(title)}"><style>${CSS}${css}${CALM}</style><rect width="${w}" height="${h}" fill="#F4F1EA"/>${body}</svg>\n`;
 const line = d => `<path d="${d}" fill="none" stroke="#111"/>`;
-const screws = (x, h) => [14, h - 14].map(y => `<circle cx="${x}" cy="${y}" r="4.500" fill="none" stroke="#111"/><path d="M${x - 3} ${y + 3}l6-6" stroke="#111"/>`).join('');
 const jack = (x, y) => `<circle cx="${x}" cy="${y}" r="12" fill="#F4F1EA" stroke="#111"/><circle cx="${x}" cy="${y}" r="7" fill="#111"/>`;
 /* Cable from (x1,y1) to (x2,y2). It leaves and arrives vertically, so pieces in separate
    images meet at the seam. Only the control points sway, never the ends. */
@@ -53,26 +52,29 @@ const cable = (x1, y1, x2, y2, sway, dur) => {
 };
 const plug = (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="#FF4D00"/>`;
 
-const W = 840, X = 582;                 // X: where the cable crosses from one image to the next
+const W = 840, X = 615;                 // X: where the cable crosses from one image to the next
 const files = {};
-files['header'] = svg(W, 132, 'Oleh. Mac menu bar apps and a pop-up card designer.', '', `${line(`M.5 132V.5H${W - .5}V132`)}${screws(18, 132)}${screws(W - 18, 132)}
-  <text x="44" y="88" font-size="84" font-weight="700" letter-spacing="-4.500">Oleh</text><text x="250" y="62" font-size="19">Mac menu bar apps and</text><text x="250" y="87" font-size="19">a pop-up card designer.</text>
+files['header'] = svg(W, 132, 'Oleh. Mac menu bar apps and a pop-up card designer.', '', `${line(`M0 .5H${W}`)}
+  <text x="-4" y="88" font-size="84" font-weight="700" letter-spacing="-4.500">Oleh</text><text x="206" y="62" font-size="19">Mac menu bar apps and</text><text x="206" y="87" font-size="19">a pop-up card designer.</text>
   ${jack(X + 8, 48)}${cable(X + 8, 48, X, 132, 9, 4.2)}${plug(X + 8, 48)}
-  <g class="a">${Array.from({ length: 21 }, (_, i) => `<path d="M${628 + i * 8.500} ${i % 5 ? 44 : 36}V60" stroke-width="1"/>`).join('')}<path d="M628 32V64" class="o scan" stroke-width="3"/></g><text x="628" y="86" class="m">MADE IN SWITZERLAND</text>`
+  <g class="a">${Array.from({ length: 21 }, (_, i) => `<path d="M${661 + i * 8.500} ${i % 5 ? 44 : 36}V60" stroke-width="1"/>`).join('')}<path d="M661 32V64" class="o scan" stroke-width="3"/></g><text x="661" y="86" class="m">MADE IN SWITZERLAND</text>`
 ).replace(CALM, `.scan{animation:sc 7s ease-in-out infinite alternate}@keyframes sc{to{transform:translateX(170px)}}${CALM}`);
 APPS.forEach((p, i) => {
   const H = 150, last = i === APPS.length - 1, no = String(i + 1).padStart(2, '0');
-  files[p.file] = svg(W, H, `${p.name}, ${p.meta}. ${p.lines.join(' ')}`, p.css, `${line(`M.5 ${H}V.5H${W - .5}V${H}${last ? `M0 ${H - .5}H${W}` : ''}`)}${screws(18, H)}${screws(W - 18, H)}
-    <text x="44" y="50" font-size="34" font-weight="700" letter-spacing="-1.500">${no}</text>
-    <text x="112" y="49" font-size="29" font-weight="700" letter-spacing="-.8">${p.name}</text><circle cx="117" cy="68" r="4" fill="#FF4D00" stroke="#111"/><text x="129" y="72" class="m">${esc(p.meta)}</text>
-    ${p.lines.map((l, n) => `<text x="112" y="${100 + n * 21}" font-size="16">${esc(l)}</text>`).join('')}
+  files[p.file] = svg(W, H, `${p.name}, ${p.meta}. ${p.lines.join(' ')}`, p.css, `${line(`M0 .5H${W}`)}
+    <text x="0" y="50" font-size="34" font-weight="700" letter-spacing="-1.500">${no}</text>
+    <text x="68" y="49" font-size="29" font-weight="700" letter-spacing="-.8">${p.name}</text><circle cx="73" cy="68" r="4" fill="#FF4D00" stroke="#111"/><text x="85" y="72" class="m">${esc(p.meta)}</text>
+    ${p.lines.map((l, n) => `<text x="68" y="${100 + n * 21}" font-size="16">${esc(l)}</text>`).join('')}
     ${jack(X + 8, 46)}${last ? '' : jack(X + 8, 100)}${cable(X, 0, X + 8, 46, 7, 3.6 + i * .5)}${plug(X + 8, 46)}${last ? '' : cable(X + 8, 100, X, H, 7, 4.4 + i * .3) + plug(X + 8, 100)}
-    <rect x="612.500" y="11.500" width="194" height="127" rx="4" fill="#F4F1EA" stroke="#111"/><g transform="translate(613 12)" class="a">${p.art}</g>
-    ${line('M612.500 114.500H806.500')}<text x="622" y="130.500" class="t" style="font-size:11px">${no} ${p.name}</text><path d="M768 121v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11" stroke="#111"/>`);
+    <rect x="645.500" y="11.500" width="194" height="127" rx="4" fill="#F4F1EA" stroke="#111"/><g transform="translate(646 12)" class="a">${p.art}</g>
+    ${line('M645.500 114.500H839.500')}<text x="655" y="130.500" class="t" style="font-size:11px">${no} ${p.name}</text><path d="M801 121v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11m4-11v11" stroke="#111"/>`);
 });
-for (const [k, v] of Object.entries(files)) writeFileSync(`${DIR}rack/${k}.svg`, v);
+// GitHub's own page colours, so the drawings have no visible edge. [background, text, muted]
+const THEMES = { light: ['#ffffff', '#1f2328', '#59636e'], dark: ['#0d1117', '#f0f6fc', '#9198a1'] };
+for (const [t, [bg, ink, soft]] of Object.entries(THEMES)) for (const [k, v] of Object.entries(files))
+  writeFileSync(`${DIR}rack/${k}-${t}.svg`, v.replace(/#F4F1EA/g, bg).replace(/#111\b/g, ink).replace(/#5b574e/g, soft));
 
 // One long line on purpose: any space between the images would show as a gap in the rack.
-const img = (f, alt, w, url) => { const t = `<img src="rack/${f}.svg" width="${w}" align="top" alt="${esc(alt).replace(/"/g, '&quot;')}">`; return url ? `<a href="${url}">${t}</a>` : t; };
+const img = (f, alt, w, url) => { const t = `<picture><source media="(prefers-color-scheme: dark)" srcset="rack/${f}-dark.svg"><img src="rack/${f}-light.svg" width="${w}" align="top" alt="${esc(alt).replace(/"/g, '&quot;')}"></picture>`; return url ? `<a href="${url}">${t}</a>` : t; };
 writeFileSync(DIR + 'README.md', `<p>${img('header', 'Oleh. Mac menu bar apps and a pop-up card designer.', '100%')}${APPS.map(p => img(p.file, `${p.name}, ${p.meta}. ${p.lines.join(' ')}`, '100%', p.url)).join('')}</p>
 `);
